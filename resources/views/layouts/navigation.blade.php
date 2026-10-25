@@ -5,7 +5,7 @@
             <div class="flex flex-col">
                 <!-- Logo / Nama App -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" class="font-bold text-lg text-gray-800">
+                    <a href="{{ route('dashboard') }}" class="font-bold text-lg text-gray-800 W-64">
                         <img src="{{ asset('images/logo.png') }}" class="h-20 w-auto ">
 
                     </a>
