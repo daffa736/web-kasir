@@ -9,18 +9,20 @@ FITUR
   -Log out 
   -Forget Password 
   -Reset password
+-Authorization untuk membatasi hak akses pengguna
 -Dashboard
 -CRUD Produk
 -CRUD Transaksi
 -Validasi Form 
+-Rate Limiting
 -Mencetak Struk
 
 TEKNOLOGI
 -Laravel 13
+-Laravel Breeze
 -Mysql
 -PHP 8
--Bootstrap/Tailwind CSS (template)
--JavaScript
+-Bootstrap/Tailwind CSS 
 -Git
 -Github
 
