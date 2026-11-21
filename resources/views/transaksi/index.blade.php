@@ -276,7 +276,7 @@ function resetKasirTotal(index) {
             };
 
             //kirim data ke laravel menggunakan fecth api
-            fetch('/transaksi/simpan',{
+            fetch('/api/transaksi',{
                 method:'POST',
                 headers:{
                     'content-Type': 'application/json',//ngasih tau kalau mau kirim data dlm bentuk json

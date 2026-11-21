@@ -2,7 +2,7 @@
 
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight ml-64">
-            {{ __('Dashboard Kasir') }}
+            {{ __('Dashboard KasirKita') }}
         </h2>
     </x-slot>
 

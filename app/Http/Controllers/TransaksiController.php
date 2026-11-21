@@ -10,7 +10,18 @@ use Illuminate\Support\Facades\DB;
 
 class TransaksiController extends Controller
 {
-    public function index(){
+
+public function ApiIndex(){
+
+$produk = Produk::all();
+
+return response()->json([
+    'produk' => $produk,
+    'msg' => 'berhasil'
+]);
+
+}
+        public function index(){
         $produk = Produk::where('stok','>',0)->get();
 
         return view('transaksi.index', compact('produk'));
@@ -44,13 +55,14 @@ class TransaksiController extends Controller
                 'qty' => $item['qty'],
                 'subtotal' => $item['subtotal']
             ]);
+
+            $produk = Produk::findOrFail($item['id']);
+            
+             $produk->stok -= $item['qty'];
+             $produk->save();
+           
         }
 
-        $produk = Produk::findOrFail($item['id']);
-        
-         $produk->stok -= $item['qty'];
-         $produk->save();
-       
 
          //masukan ke dtabse jika semunya lolos
         DB::commit();

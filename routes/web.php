@@ -19,7 +19,6 @@ Route::get('/dashboard',[DashboardController::class , 'index'])->name('dashboard
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
-    Route::post('/transaksi/simpan', [TransaksiController::class, 'store']);
     Route::get('/transaksi/struk/{id}', [TransaksiController::class, 'struk'])->name('transaksi.struk');
     Route::get('/transaksi/riwayat', [TransaksiController::class, 'riwayat']);
    
