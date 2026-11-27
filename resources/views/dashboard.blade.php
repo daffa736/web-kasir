@@ -59,8 +59,8 @@
 
             <h3 class="text-lg font-bold mb-4 text-gray-800"> Transaksi Terbaru Hari ini</h3>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
+            <div class="hidden overflow-x-auto lg:block">
+                <table class="min-w-[600px] w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
                             <th class="py-3 px-4">#</th>
@@ -85,11 +85,29 @@
                     </tbody>
                 </table>
             </div>
-        </div>
 
-    </div>
-    </div>
+            <div class="space-y-3 lg:hidden">
+                @forelse($transaksiTerbaru as $item)
+                    <div class="rounded-lg bg-white p-4 shadow">
+                        <div class="flex justify-between gap-3 text-sm">
+                            <span class="text-gray-500">#{{ $loop->iteration }} · No. Nota</span>
+                            <span class="font-mono font-medium text-gray-800">{{ $item->kode_transaksi }}</span>
+                        </div>
+                        <div class="mt-3 flex justify-between gap-3 text-sm">
+                            <span class="text-gray-500">Total Harga</span>
+                            <span class="font-semibold text-green-600">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="mt-2 flex justify-between gap-3 text-sm">
+                            <span class="text-gray-500">Waktu</span>
+                            <span class="text-right text-gray-700">{{ $item->created_at->format('d/m/Y H:i') }}</span>
+                        </div>
+                    </div>
+                @empty
+                    <p class="rounded-lg bg-white p-4 text-center text-sm text-gray-500 shadow">
+                        Belum ada transaksi hari ini.
+                    </p>
+                @endforelse
+            </div>
 
-    </div>
     </div>
 </x-app-layout>

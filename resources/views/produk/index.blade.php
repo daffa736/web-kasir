@@ -1,6 +1,6 @@
 <x-app-layout>
      <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight ml-64">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight md:ml-64">
             {{ __('Kelola Data Produk') }}
         </h2>
 

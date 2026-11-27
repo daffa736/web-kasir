@@ -72,8 +72,8 @@
     </div>
 </nav>
 
-<nav class="sticky p-2 top-0 z-20 bg-slate-200 shadow-md md:hidden">
- <div class="flex justify-between px-4 ">
+<nav class="sticky  top-0 z-20 bg-slate-200 shadow-md md:hidden">
+ <div class="flex justify-between px-4 py-2">
   <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="font-bold text-lg text-gray-800 W-64">
                         <img src="{{ asset('images/logo.png') }}" class="h-20 w-auto ">
@@ -81,18 +81,27 @@
                 </div>
 
  <details class="relative">
-    <summary class="list-none mt-3 px-4 py-3 bg-black text-white rounded-lg">
-        klik
+    <summary class="list-none mt-3 px-2 py-2 bg-black text-white rounded-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6" title="Menu">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+</svg>
+
     </summary>
 
     <nav class="absolute right-0 mt-2 w-52 space-y-1 rounded-xl border border-slate-200 bg-white z-50">
-        <a href="{{ route('dashboard') }}" class="block px-3 py-4 hover:bg-slate-400 rounded-md">Dashboard</a>
+        <div class="mb-2 p-3 border-b-2 font-bold">Halo,{{ Auth::user()->name }}</div>
+        <a href="{{ route('dashboard') }}" class="block px-3 py-4  hover:bg-slate-400 rounded-md">Dashboard</a>
         <a href="{{ route('transaksi.index') }}" class="block px-3 py-4 hover:bg-slate-400">Kasir</a>
         <a href="{{ route('transaksi.riwayat') }}" class="block px-3 py-4 hover:bg-slate-400">Riwayat</a>
 
          @if(Auth::user()->role === 'admin')
-          <a href="{{ route('/produk') }}" class="block px-3 py-4 hover:bg-slate-400">Produk</a>
+          <a href="{{ route('produk.index') }}" class="block px-3 py-4 hover:bg-slate-400">Produk</a>
         @endif
+          <hr>
+        <form action="{{ route('logout') }}" method="post">
+            @csrf
+            <button class="right-0 ml-3 py-2 border-slate-400 text-red-600">log out</button>
+        </form>
     </nav>
 
  </details>

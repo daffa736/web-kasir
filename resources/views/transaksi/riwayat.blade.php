@@ -24,7 +24,7 @@
                             <td class="py-3 px-4 font-mono text-green-600">Rp{{  number_format($item->bayar, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 font-semibold text-red-600">Rp {{ number_format($item->kembalian, 0, ',', '.') }}</td>
                             <td class="py-3 px-4 text-gray-500">{{ $item->created_at->format('d/m/Y H:i') }}</td>
-                            <td class="py-3 px-4 text-gray-500"><a href="{{ route('transaksi.struk', $item->id) }}" class="border border-collapse-white bg-black text-white p-2 rounded-md">cetak</a></td>
+                            <td class="py-3 px-4 text-gray-500"><a href="{{ route('transaksi.struk', $item->id) }}" onclick="window.open(this.href, '_blank'); return false;" class="border border-collapse-white bg-black text-white p-2 rounded-md">cetak</a></td>
 
                         </tr>
                         @empty
@@ -35,19 +35,19 @@
                     </tbody>
                 </table>
             </div>
-    <div class="flex justify-center ">
+    <div class="mt-2 hidden lg:flex justify-end>
         {{ $transaksi->links() }}
     </div>
 
 
     <div class="grid grid-cols-1 lg:hidden">
     @forelse ($transaksi as $item)
-        <div class="bg-white rounded shadow-md p-4 md:grid-cols-2">
-            <p>Kode: {{ $item->kode_transaksi }}</p>
-            <p>Total: Rp {{ number_format($item->total_harga, 0, ',', '.') }}</p>
-            <p>Bayar: Rp {{ number_format($item->bayar, 0, ',', '.') }}</p>
-            <p>Kembalian: Rp {{ number_format($item->kembalian, 0, ',', '.') }}</p>
-            <p>Waktu: {{ $item->created_at->format('d/m/Y H:i') }}</p>
+        <div class="bg-white rounded shadow-md p-4 border-b-4 md:grid-cols-2">
+            <p class="flex font-bold justify-between text-md text-gray-700"><span class="text-gray-500">Kode </span>{{ $item->kode_transaksi }}</p>
+            <p class="flex font-bold justify-between text-md text-gray-800"><span  class="text-gray-500">Total </span>Rp {{ number_format($item->total_harga, 0, ',', '.') }}</p>
+            <p class="flex font-bold justify-between text-md text-green-500"><span class="text-gray-500" >Bayar</span> Rp {{ number_format($item->bayar, 0, ',', '.') }}</p>
+            <p class="flex font-bold justify-between text-md text-red-500"><span  class="text-gray-500">Kembalian</span> Rp {{ number_format($item->kembalian, 0, ',', '.') }}</p>
+            <p class="flex font-bold justify-between text-md text-gray-700"><span  class="text-gray-500">Waktu</span> {{ $item->created_at->format('d/m/Y H:i') }}</p>
 
             <a href="{{ route('transaksi.struk', $item->id) }}"
                class="inline-block mt-3 bg-black text-white p-2 rounded-md">
@@ -57,7 +57,9 @@
     @empty
         <p class="text-gray-500">Belum ada transaksi.</p>
     @endforelse
+    
+ <div class="mt-4">
+        {{ $transaksi->links() }}
+    </div>
 </div>
-
-{{ $transaksi->links() }}
 </x-app-layout>

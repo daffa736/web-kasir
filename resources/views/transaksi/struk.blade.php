@@ -1,170 +1,75 @@
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Struk Pembayaran</title>
-    <!-- <style>
-        /* Setup Dasar Kertas Kasir (58mm) */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            /* Font struk klasik */
-            width: 58mm;
-            padding: 8px;
-            margin: 0 auto;
-            font-size: 11px;
-            color: #000;
-            background-color: #fff;
-        }
-
-        /* Utility Class */
-        .text-center {
-            text-align: center;
-        }
-
-        .text-right {
-            text-align: right;
-        }
-
-        .bold {
-            font-weight: bold;
-        }
-
-        /* Garis Pemisah Putus-Putus Khas Struk */
-        .line {
-            border-bottom: 1px dashed #000;
-            margin: 6px 0;
-        }
-
-        /* Tabel Detail Barang */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        td {
-            vertical-align: top;
-            padding: 2px 0;
-        }
-
-        /* Hilangkan Tombol saat Kertas di-Print */
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-
-            body {
-                width: 100%;
-                padding: 0;
-            }
-        }
-
-        /* Styling Tombol Aksi Kasir */
-        .btn-container {
-            margin-top: 15px;
-            display: flex;
-            gap: 5px;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 5px 10px;
-            font-size: 10px;
-            border: 1px solid #000;
-            background: #eee;
-            cursor: pointer;
-            font-family: sans-serif;
-            border-radius: 3px;
-        }
-
-        .btn:hover {
-            background: #ccc;
-        }
-    </style> -->
+    @vite('resources/css/app.css')
 </head>
-<!-- Otomatis buka pop-up Print saat halaman selesai loading -->
 
-<body onload="window.print()">
+<body onload="window.print()" class="min-h-screen bg-slate-100 p-4 text-slate-800 print:min-h-0 print:bg-white print:p-0">
+    <main class="mx-auto w-full max-w-sm rounded-lg bg-white p-5 shadow print:w-[58mm] print:max-w-none print:rounded-none print:p-2 print:shadow-none">
+        <header class="mb-4 text-center">
+            <h1 class="text-xl font-bold">KEDAI ABI</h1>
+            <p class="mt-1 text-sm text-slate-600">Jl. Kanu Sae</p>
+            <p class="text-sm text-slate-600">Telp: 085*********</p>
+        </header>
 
-    <!-- HEADER TOKO -->
-    <div class="text-center">
-        <h4 style="font-size: 14px; text-transform: uppercase;">KEDAI ABI</h4>
-        <p>Jl. Kanu Sae</p>
-        <p>Telp: 085*********</p>
-    </div>
+        <section class="space-y-2 border-y border-dashed border-slate-300 py-3 text-sm">
+            <div class="flex justify-between gap-3">
+                <span>No. Nota</span>
+                <span class="text-right font-medium">{{ $transaksi->kode_transaksi }}</span>
+            </div>
+            <div class="flex justify-between gap-3">
+                <span>Tanggal</span>
+                <span class="text-right">{{ $transaksi->created_at->format('d/m/Y H:i') }}</span>
+            </div>
+        </section>
 
-    <div class="line"></div>
+        <section class="space-y-3 py-4">
+            @foreach ($transaksi->detailTransaksi as $detail)
+                <div class="text-sm">
+                    <p class="font-medium">{{ $detail->produk->produk }}</p>
+                    <div class="mt-1 flex justify-between gap-3 text-slate-600">
+                        <span>{{ $detail->qty }} x Rp {{ number_format($detail->produk->harga, 0, ',', '.') }}</span>
+                        <span class="text-right font-medium text-slate-800">Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</span>
+                    </div>
+                </div>
+            @endforeach
+        </section>
 
-    <!-- INFORMASI TRANSAKSI -->
-    <table>
-        <tr>
-            <td>No Nota</td>
-            <td>:</td>
-            <td class="text-right bold">{{ $transaksi->kode_transaksi }}</td>
-        </tr>
-        <tr>
-            <td>Tanggal</td>
-            <td>:</td>
-            <td class="text-right">{{ $transaksi->created_at->format('d/m/Y H:i') }}</td>
-        </tr>
-    </table>
+        <section class="space-y-2 border-t border-dashed border-slate-300 py-3 text-sm">
+            <div class="flex justify-between gap-3 font-bold">
+                <span>Total</span>
+                <span>Rp {{ number_format($transaksi->total_harga, 0, ',', '.') }}</span>
+            </div>
+            <div class="flex justify-between gap-3">
+                <span>Bayar</span>
+                <span>Rp {{ number_format($transaksi->bayar, 0, ',', '.') }}</span>
+            </div>
+            <div class="flex justify-between gap-3">
+                <span>Kembalian</span>
+                <span>Rp {{ number_format($transaksi->kembalian, 0, ',', '.') }}</span>
+            </div>
+        </section>
 
-    <div class="line"></div>
+        <footer class="border-t border-dashed border-slate-300 pt-3 text-center text-sm">
+            <p class="font-semibold">Terima kasih sudah berbelanja!</p>
+            <p class="mt-1 text-slate-600">Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan.</p>
+        </footer>
 
-    <!-- DAFTAR BARANG -->
-    <table>
-        @foreach($transaksi->detailTransaksi as $detail)
-        <!-- Baris 1: Nama Produk -->
-        <tr>
-            <td colspan="3" class="bold">{{ $detail->produk->produk }}</td>
-        </tr>
-        <!-- Baris 2: Qty x Harga & Subtotal -->
-        <tr>
-            <td style="width: 45%;">{{ $detail->qty }} x {{ number_format($detail->produk->harga) }}</td>
-            <td style="width: 5%;"></td>
-            <td class="text-right" style="width: 50%;">{{ number_format($detail->subtotal) }}</td>
-        </tr>
-        @endforeach
-    </table>
-
-    <div class="line"></div>
-
-    <!-- TOTAL & PEMBAYARAN -->
-    <table>
-        <tr>
-            <td class="bold">TOTAL</td>
-            <td class="text-right bold">Rp {{ number_format($transaksi->total_harga) }}</td>
-        </tr>
-        <tr>
-            <td>Bayar</td>
-            <td class="text-right">Rp {{ number_format($transaksi->bayar) }}</td>
-        </tr>
-        <tr>
-            <td>Kembali</td>
-            <td class="text-right">Rp {{ number_format($transaksi->kembalian) }}</td>
-        </tr>
-    </table>
-
-    <div class="line"></div>
-
-    <!-- FOOTER / PESAN -->
-    <div class="text-center" style="margin-top: 5px;">
-        <p>*** TERIMA KASIH ***</p>
-        <p>Barang yang sudah dibeli<br>tidak dapat ditukar/dikembalikan</p>
-    </div>
-
-    <!-- TOMBOL AKSI (Hanya muncul di layar, sembunyi pas diprint) -->
-    <div class="btn-container no-print">
-        <button class="btn" onclick="window.print()"> Cetak Lagi</button>
-        <button class="btn" onclick="window.close()"> Tutup</button>
-    </div>
-
+        <div class="mt-5 flex gap-2 print:hidden">
+            <button type="button" onclick="window.print()"
+                class="flex-1 rounded-md bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+                Cetak Lagi
+            </button>
+            <button type="button" onclick="window.close()"
+                class="flex-1 rounded-md border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
+                Tutup
+            </button>
+        </div>
+    </main>
 </body>
 
 </html>
