@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="fixed left-0 top-0 h-screen w-64  bg-slate-200 hidden lg:flex">
+<nav x-data="{ open: false }" class="fixed left-0 top-0 h-screen w-64  bg-slate-200 hidden md:flex">
     <!-- Primary Navigation Menu -->
     <div class="h-full px-4 py-6 ">
         <div class="flex flex-col h-full">
@@ -72,21 +72,27 @@
     </div>
 </nav>
 
-<nav class="sticky p-4 top-0 z-20 bg-slate-200 shadow-sm lg:hidden">
- <div class="flex justify-between px-4 py-2">
- navbar head
+<nav class="sticky p-2 top-0 z-20 bg-slate-200 shadow-md md:hidden">
+ <div class="flex justify-between px-4 ">
+  <div class="shrink-0 flex items-center">
+                    <a href="{{ route('dashboard') }}" class="font-bold text-lg text-gray-800 W-64">
+                        <img src="{{ asset('images/logo.png') }}" class="h-20 w-auto ">
+                    </a>
+                </div>
 
  <details class="relative">
-    <summary class="list-none px-4 py-3 bg-black text-white rounded-lg">
+    <summary class="list-none mt-3 px-4 py-3 bg-black text-white rounded-lg">
         klik
     </summary>
 
-    <nav class="absolute right-0 mt-2 w-52 space-y-1 rounded-xl border border-slate-200 bg-white">
-        <a href="{{ route('dashboard') }}" class="block px-3 py-4 hover:bg-slate-400">Dashboard</a>
+    <nav class="absolute right-0 mt-2 w-52 space-y-1 rounded-xl border border-slate-200 bg-white z-50">
+        <a href="{{ route('dashboard') }}" class="block px-3 py-4 hover:bg-slate-400 rounded-md">Dashboard</a>
         <a href="{{ route('transaksi.index') }}" class="block px-3 py-4 hover:bg-slate-400">Kasir</a>
         <a href="{{ route('transaksi.riwayat') }}" class="block px-3 py-4 hover:bg-slate-400">Riwayat</a>
-        
-        
+
+         @if(Auth::user()->role === 'admin')
+          <a href="{{ route('/produk') }}" class="block px-3 py-4 hover:bg-slate-400">Produk</a>
+        @endif
     </nav>
 
  </details>

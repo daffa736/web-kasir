@@ -30,7 +30,7 @@
             @endisset
 
             <!-- Page Content -->
-            <main class="flex-1 ml-64">
+            <main class="flex-1 p-4 md:ml-64">
                 {{ $slot }}
             </main>
         </div>

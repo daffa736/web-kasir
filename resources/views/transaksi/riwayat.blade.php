@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight ml-64">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight md:ml-64">
             {{ __('Riwayat Transaksi') }}
         </h2>
     </x-slot>
-     <div class="overflow-x-auto mt-6">
+     <div class="overflow-x-auto mt-6 hidden lg:flex">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b bg-gray-50 text-xs font-semibold text-gray-600 uppercase tracking-wider">
@@ -38,4 +38,26 @@
     <div class="flex justify-center ">
         {{ $transaksi->links() }}
     </div>
+
+
+    <div class="grid grid-cols-1 lg:hidden">
+    @forelse ($transaksi as $item)
+        <div class="bg-white rounded shadow-md p-4 md:grid-cols-2">
+            <p>Kode: {{ $item->kode_transaksi }}</p>
+            <p>Total: Rp {{ number_format($item->total_harga, 0, ',', '.') }}</p>
+            <p>Bayar: Rp {{ number_format($item->bayar, 0, ',', '.') }}</p>
+            <p>Kembalian: Rp {{ number_format($item->kembalian, 0, ',', '.') }}</p>
+            <p>Waktu: {{ $item->created_at->format('d/m/Y H:i') }}</p>
+
+            <a href="{{ route('transaksi.struk', $item->id) }}"
+               class="inline-block mt-3 bg-black text-white p-2 rounded-md">
+                Cetak
+            </a>
+        </div>
+    @empty
+        <p class="text-gray-500">Belum ada transaksi.</p>
+    @endforelse
+</div>
+
+{{ $transaksi->links() }}
 </x-app-layout>
