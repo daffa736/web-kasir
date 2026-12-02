@@ -35,7 +35,7 @@
                     </tbody>
                 </table>
             </div>
-    <div class="mt-2 hidden lg:flex justify-end>
+    <div class="mt-2 hidden lg:flex justify-end">
         {{ $transaksi->links() }}
     </div>
 
@@ -50,6 +50,7 @@
             <p class="flex font-bold justify-between text-md text-gray-700"><span  class="text-gray-500">Waktu</span> {{ $item->created_at->format('d/m/Y H:i') }}</p>
 
             <a href="{{ route('transaksi.struk', $item->id) }}"
+               onclick="window.open(this.href, '_blank'); return false;" 
                class="inline-block mt-3 bg-black text-white p-2 rounded-md">
                 Cetak
             </a>

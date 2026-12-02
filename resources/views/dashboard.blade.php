@@ -12,7 +12,7 @@
             <!-- 1. STATS SECTION (KARTU INFORMASI) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1: Total Produk -->
-                <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 border-l-4 border-blue-500">
+                <div class="bg-white overflow-hidden shadow-md rounded-2xl md:rounded-lg p-6 border-l-4 border-blue-500 transition delay-150 duration-300 ease-in-out hover:-translate-y-3 hover:scale-200">
                     <div class="text-sm font-medium text-gray-500 uppercase">Total Produk</div>
                     <!-- BACKEND: Tampilkan jumlah produk dari database -->
                     <div class="mt-2 text-3xl font-bold text-gray-900">{{ $totalProduk ?? '0' }}</div>
@@ -20,7 +20,7 @@
                 </div>
 
                 <!-- Card 2: Stok Menipis -->
-                <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 border-l-4 border-red-500">
+                <div class="bg-white overflow-hidden shadow-md rounded-2xl md:rounded-lg p-6 border-l-4 border-red-500 transition delay-150 duration-300 ease-in-out hover:-translate-y-3 hover:scale-200">
                     <div class="text-sm font-medium text-gray-500 uppercase">Stok Menipis</div>
                     <!-- BACKEND: Tampilkan jumlah produk yang stoknya < 5 -->
                     <div class="mt-2 text-3xl font-bold text-red-600">{{ $stokMenipis ?? '0' }}</div>
@@ -28,14 +28,14 @@
                 </div>
 
                 <!-- Card 3: Transaksi Hari Ini -->
-                <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 border-l-4 border-green-500">
+                <div class="bg-white overflow-hidden shadow-md rounded-2xl md:rounded-lg p-6 border-l-4 border-green-500  transition delay-150 duration-300 ease-in-out hover:-translate-y-3 hover:scale-200">
                     <div class="text-sm font-medium text-gray-500 uppercase">Transaksi Hari Ini</div>
                     <div class="mt-2 text-3xl font-bold text-gray-900">{{ $transaksiHariIni ?? '0'}}</div>
                     <div class="text-xs text-gray-500 mt-1">Pesanan selesai diproses</div>
                 </div>
 
                 <!-- Card 4: Pendapatan Hari Ini -->
-                <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 border-l-4 border-amber-500">
+                <div class="bg-white overflow-hidden shadow-md rounded-2xl md:rounded-lg p-6 border-l-4 border-amber-500 transition delay-150 duration-300 ease-in-out hover:-translate-y-3 hover:scale-200">
                     <div class="text-sm font-medium text-gray-500 uppercase">Pendapatan Hari Ini</div>
                     <div class="mt-2 text-2xl font-bold text-gray-900">Rp {{ number_format($pendapatanHariIni) ?? '0' }}</div>
                     <div class="text-xs text-gray-500 mt-1">Total omset kasir</div>
@@ -43,15 +43,20 @@
             </div>
 
             <!-- 2. QUICK ACTIONS (AKSI CEPAT) -->
-            <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 border-l-4 border-s-green-800">
+            <div class="bg-white overflow-hidden shadow-md rounded-2xl md:rounded-lg p-6 border-l-4 border-s-green-800">
                 <h3 class="text-lg font-medium text-gray-900 mb-4">Aksi Cepat</h3>
-                <div class="flex flex-wrap gap-4">
-                    <a href="{{ route('produk.index') }}" class="inline-flex items-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-semibold transition shadow">
-                        Kelola Stok Produk
+                <div class="flex  gap-4">
+                    @if (Auth::user()->role == 'admin')
+                    
+                    <a href="{{ route('produk.index') }}" class="inline-flex items-center  px-4 py-3 bg-blue-600 transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-200 hover:bg-blue-700 text-white rounded-md text-sm font-semibold shadow">
+                        <span class="inline md:hidden">Kelola Produk</span>
+                        <span class="hidden md:inline">Kelola Stok Produk</span>
                     </a>
+                    @endif
                     <!-- Tombol ini nanti mengarah ke fitur Transaksi yang akan kita buat -->
-                    <a href="{{ route('transaksi.index') }}" class="inline-flex items-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-md text-sm font-semibold transition shadow">
-                        Buka Aplikasi Kasir
+                    <a href="{{ route('transaksi.index') }}" class="inline-flex items-center px-4 py-3 bg-green-600 transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-200 hover:bg-green-700 text-white rounded-md text-sm font-semibold  shadow">
+                        <span class="inline md:hidden">Halaman Kasir</span>
+                        <span class="hidden md:inline">Buka Aplikasi Kasir</span>
                     </a>
                 </div>
             </div>

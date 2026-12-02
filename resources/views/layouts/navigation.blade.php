@@ -88,14 +88,14 @@
 
     </summary>
 
-    <nav class="absolute right-0 mt-2 w-52 space-y-1 rounded-xl border border-slate-200 bg-white z-50">
+    <nav class="absolute right-0 mt-2 w-52 space-y-1 rounded-xl border p-2 border-slate-200 bg-white z-50">
         <div class="mb-2 p-3 border-b-2 font-bold">Halo,{{ Auth::user()->name }}</div>
-        <a href="{{ route('dashboard') }}" class="block px-3 py-4  hover:bg-slate-400 rounded-md">Dashboard</a>
-        <a href="{{ route('transaksi.index') }}" class="block px-3 py-4 hover:bg-slate-400">Kasir</a>
-        <a href="{{ route('transaksi.riwayat') }}" class="block px-3 py-4 hover:bg-slate-400">Riwayat</a>
+        <a href="{{ route('dashboard') }}" class="block px-3 py-4  transition hover:-translate-y-1 hover:bg-slate-400 rounded-md">Dashboard</a>
+        <a href="{{ route('transaksi.index') }}" class="block px-3 py-4 transition hover:-translate-y-1 hover:bg-slate-400  rounded-md">Kasir</a>
+        <a href="{{ route('transaksi.riwayat') }}" class="block px-3 py-4 transition hover:-translate-y-1 hover:bg-slate-400 rounded-md">Riwayat</a>
 
-         @if(Auth::user()->role === 'admin')
-          <a href="{{ route('produk.index') }}" class="block px-3 py-4 hover:bg-slate-400">Produk</a>
+         @if(Auth::user()->role === 'admin') 
+          <a href="{{ route('produk.index') }}" class="block px-3 py-4 transition hover:-translate-y-1 hover:bg-slate-400 rounded-md">Produk</a>
         @endif
           <hr>
         <form action="{{ route('logout') }}" method="post">

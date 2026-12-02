@@ -64,7 +64,7 @@
                 </div>
 
                 <!-- 2. TABEL DAFTAR STOK PRODUK -->
-                <div class="lg:col-span-2">
+                <div class="hidden  lg:flex col-span-2">
                     <div class="p-6 bg-white shadow sm:rounded-lg overflow-x-auto">
                         <h3 class="text-lg font-medium text-gray-900 mb-4">Daftar Stok Produk</h3>
 
@@ -141,5 +141,39 @@
             </div>
 
         </div>
+    </div>
+
+    <!-- mobile -->
+    <div class="grid grid-cols-1 lg:hidden">
+    @forelse ($produk as $product)
+        <div class="bg-white rounded space-y-2 shadow-md p-4 border-b-4 md:grid-cols-2">
+            <p class="flex font-bold justify-between text-md text-gray-700"><span class="text-gray-500">Produk </span>{{ $product->produk }}</p>
+            <p class="flex font-bold justify-between text-md text-gray-800"><span  class="text-gray-500">Total </span>Rp {{ number_format($product->harga, 0, ',', '.') }}</p>
+            <p class="flex font-bold justify-between text-md text-green-500"><span class="text-gray-500" >Stok</span> {{ $product->stok }}</p>
+            <div class="flex items-center justify-between text-md">
+                <span class="font-bold text-gray-500">Aksi</span>
+
+                <div class="flex items-center gap-2">
+                    <a href="{{ route('produk.edit', $product->id) }}"
+                        class="inline-flex items-center text-blue-600 hover:text-blue-900 bg-blue-50 px-3 py-1.5 rounded-md text-xs font-semibold transition">
+                        Edit
+                    </a>
+
+                    <form action="{{ route('produk.destroy', $product->id) }}" method="POST"
+                        class="inline-flex"
+                        onsubmit="return confirm('Yakin ingin menghapus produk {{ $product->produk }}?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                            class="inline-flex items-center text-red-600 hover:text-red-900 bg-red-50 px-3 py-1.5 rounded-md text-xs font-semibold transition">
+                            Hapus
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @empty
+        <p class="text-gray-500">Belum ada transaksi.</p>
+    @endforelse
     </div>
 </x-app-layout>
