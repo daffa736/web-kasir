@@ -149,7 +149,7 @@
         <div class="bg-white rounded space-y-2 shadow-md p-4 border-b-4 md:grid-cols-2">
             <p class="flex font-bold justify-between text-md text-gray-700"><span class="text-gray-500">Produk </span>{{ $product->produk }}</p>
             <p class="flex font-bold justify-between text-md text-gray-800"><span  class="text-gray-500">Total </span>Rp {{ number_format($product->harga, 0, ',', '.') }}</p>
-            <p class="flex font-bold justify-between text-md text-green-500"><span class="text-gray-500" >Stok</span> {{ $product->stok }}</p>
+            <p class="flex font-bold justify-between text-md {{ $product->stok < 5 ? 'text-red-600' : 'text-green-500' }}"><span class="text-gray-500" >Stok</span> {{ $product->stok }}</p>
             <div class="flex items-center justify-between text-md">
                 <span class="font-bold text-gray-500">Aksi</span>
 

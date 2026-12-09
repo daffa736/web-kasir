@@ -290,7 +290,7 @@ function resetKasirTotal(index) {
                     window.open('/transaksi/struk/' + ta.transaksi_id, '_blank');//nembak ke hal struk
                 updateKeranjang();
                 resetKasirTotal();
-                }else{
+                
                     alert('data gagal di kirim');
                 }
             })

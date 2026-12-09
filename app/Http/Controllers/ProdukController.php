@@ -23,7 +23,7 @@ class ProdukController extends Controller
 
         Produk::create($request->all());
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Menambahkan data');
     }
 
     public function destroy($id){
@@ -31,7 +31,7 @@ class ProdukController extends Controller
 
         $produk->delete();
 
-        return redirect()->route('produk.index');
+        return redirect()->route('produk.index')->with('success', 'Menghapus data');
 }
 
     public function edit($id){
@@ -50,7 +50,7 @@ class ProdukController extends Controller
 
         $produk->update($request->all());
 
-        return redirect()->route('produk.index');
+        return redirect()->route('produk.index')->with('success', 'Mengubah data');
 
 
     }

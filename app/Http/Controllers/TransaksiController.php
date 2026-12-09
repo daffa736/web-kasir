@@ -11,16 +11,6 @@ use Illuminate\Support\Facades\DB;
 class TransaksiController extends Controller
 {
 
-public function ApiIndex(){
-
-$produk = Produk::all();
-
-return response()->json([
-    'produk' => $produk,
-    'msg' => 'berhasil'
-]);
-
-}
         public function index(){
         $produk = Produk::where('stok','>',0)->get();
 
@@ -69,7 +59,7 @@ return response()->json([
 
         return response()->json([
             'success' => true,
-            'massage' => 'data berhasil',
+            'massage' => 'data berhasil ditambahkan',
               'transaksi_id' => $transaksi->id
             
         ]);
